@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "ezyrig"
+version = "0.0.1"
+name = "EzyRig"
+tagline = "Generate Armature, Controls and retarget animations from another armature"
+maintainer = "AlexWatcher"
+type = "add-on"
+
+website = "https://github.com/alexwatcher/ezyrig"
+tags = ["Rigging"]
+blender_version_min = "5.0.0"
+blender_version_max = "5.1.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Load/Store retargeting configurations"
