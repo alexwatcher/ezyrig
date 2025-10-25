@@ -1,11 +1,17 @@
 import logging
 
-logger = logging.getLogger("EzyRig")
-logger.setLevel(logging.DEBUG)
+logging.basicConfig(level=logging.DEBUG, format='[%(name)s] %(levelname)s: %(message)s')
 
-if not logger.handlers:
-    ch = logging.StreamHandler()
-    ch.setLevel(logging.INFO)
-    formatter = logging.Formatter('[%(name)s] %(levelname)s: %(message)s')
-    ch.setFormatter(formatter)
-    logger.addHandler(ch)
+_logger = logging.getLogger("EzyRig")
+
+def debug(text):
+    _logger.debug(text)
+
+def info(text):
+    _logger.info(text)
+    
+def warn(text):
+    _logger.warn(text)
+
+def error(text):
+    _logger.error(text)

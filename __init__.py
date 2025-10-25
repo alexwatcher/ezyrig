@@ -9,18 +9,23 @@ bl_info = {
 }
 
 import bpy
-from . import add_armature
-from . import panel
+from . import logger
+from .armature_op import ARMATURE_OT_build_metarig
+from .menus import register_menus, unregister_menus
 
-modules = [add_armature, panel]
+op_classes = [ARMATURE_OT_build_metarig]
+ui_classes = []
 
 def register():
-    for mod in modules:
-        mod.register()
+    for opc in op_classes:
+        bpy.utils.register_class(opc)
+    for uic in ui_classes:
+        bpy.utils.register_class(uic)
+    register_menus()
 
 def unregister():
-    for mod in reversed(modules):
-        mod.unregister()
-
-if __name__ == "__main__":
-    register()
+    unregister_menus()
+    for uic in reversed(ui_classes):
+        bpy.utils.unregister_class(uic)
+    for opc in reversed(op_classes):
+        bpy.utils.unregister_class(opc)
